@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  minirt:
+    build:
+      context: ./minirt/
+    image: minirt
+    container_name: minirt-fedora
+    environment:
+      - DISPLAY=${DISPLAY}
+      - XDG_RUNTIME_DIR=/tmp/runtime-root
+      - SERVER_ADDRESS=localhost
+      - SERVER_PORT=4242
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /dev/dri:/dev/dri
+    devices:
+      - /dev/dri:/dev/dri
+    network_mode: "host"
